@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>A&A Properties | DHA Lahore Specialists | Registered from DHA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #05070a;
+            color: #eef2ff;
+            overflow-x: hidden;
+        }
+
+        /* animated gradient orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            z-index: -2;
+            animation: floatOrb 20s infinite alternate ease-in-out;
+        }
+        .orb1 {
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, #3b82f6, #a855f7);
+            top: -20%;
+            left: -20%;
+        }
+        .orb2 {
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, #06b6d4, #8b5cf6);
+            bottom: -30%;
+            right: -20%;
+            animation-duration: 25s;
+        }
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(5%, 5%) scale(1.1); }
+        }
+
+        /* grid pattern */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(59, 130, 246, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.08) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* glassmorphic navbar */
+        .navbar {
+            background: rgba(5, 7, 10, 0.7);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 18px 0;
+        }
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .logo-img {
+            height: 56px;
+            width: auto;
+            border-radius: 18px;
+            box-shadow: 0 0 18px rgba(59, 130, 246, 0.5);
+        }
+        .logo-text {
+            font-weight: 800;
+            font-size: 1.7rem;
+            background: linear-gradient(135deg, #ffffff, #60a5fa, #c084fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 48px;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #cbd5e1;
+            transition: 0.3s;
+            font-size: 1rem;
+            position: relative;
+        }
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #3b82f6, #a855f7);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+        .nav-links a:hover {
+            color: white;
+            text-shadow: 0 0 6px #3b82f6;
+        }
+
+        /* hero */
+        .hero {
+            padding: 100px 0 80px;
+        }
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 60px;
+        }
+        .hero-content {
+            flex: 1.2;
+            animation: fadeUp 0.8s ease;
+        }
+        .hero-badge {
+            background: rgba(59, 130, 246, 0.15);
+            backdrop-filter: blur(8px);
+            display: inline-block;
+            padding: 8px 24px;
+            border-radius: 60px;
+            color: #93c5fd;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 28px;
+            border: 1px solid #3b82f660;
+        }
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #f0f9ff, #bae6fd, #c084fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .deal-text {
+            font-size: 1.3rem;
+            background: rgba(0,0,0,0.3);
+            padding: 12px 24px;
+            border-radius: 60px;
+            display: inline-block;
+            margin: 20px 0 20px;
+            border-left: 4px solid #facc15;
+            backdrop-filter: blur(4px);
+        }
+        .registered-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(250, 204, 21, 0.15);
+            border: 1px solid #facc15;
+            border-radius: 40px;
+            padding: 8px 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #facc15;
+            margin-top: 15px;
+            backdrop-filter: blur(4px);
+        }
+        .registered-badge i {
+            font-size: 1rem;
+        }
+        .hero-desc {
+            font-size: 1.1rem;
+            color: #94a3b8;
+            margin-bottom: 32px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background: linear-gradient(105deg, #3b82f6, #9333ea);
+            color: white;
+            padding: 14px 36px;
+            border-radius: 60px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.3s;
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+            display: inline-block;
+        }
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 28px #3b82f6;
+        }
+        .btn-outline {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid #3b82f6;
+            color: #e0e7ff;
+            padding: 12px 32px;
+            border-radius: 60px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .btn-outline:hover {
+            background: #3b82f6;
+            color: white;
+            transform: translateY(-3px);
+        }
+        .hero-image {
+            flex: 1;
+            animation: slideInRight 0.8s ease;
+        }
+        .hero-image img {
+            width: 100%;
+            border-radius: 48px;
+            box-shadow: 0 30px 50px -20px rgba(0,0,0,0.6);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(40px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideInRight {
+            0% { opacity: 0; transform: translateX(50px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+
+        /* section titles */
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #ffffff, #a5f3fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .title-divider {
+            width: 120px;
+            height: 4px;
+            background: linear-gradient(90deg, #3b82f6, #a855f7, #facc15);
+            margin: 12px 0 48px 0;
+            border-radius: 4px;
+        }
+
+        /* property cards (editable listings) */
+        .properties-section {
+            padding: 80px 0;
+        }
+        .property-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 50px;
+            margin-top: 20px;
+        }
+        .property-card {
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(12px);
+            border-radius: 40px;
+            overflow: hidden;
+            transition: all 0.4s;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .property-card:hover {
+            transform: translateY(-12px);
+            border-color: #3b82f6;
+            box-shadow: 0 20px 35px -12px #3b82f660;
+        }
+        .property-img {
+            background: #0f172a;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .property-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.4s;
+        }
+        .property-card:hover .property-img img {
+            transform: scale(1.02);
+        }
+        .property-info {
+            padding: 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .property-location {
+            color: #facc15;
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+        .property-info h3 {
+            font-size: 1.6rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        .property-city {
+            color: #60a5fa;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+        .property-price {
+            font-weight: 800;
+            color: #3b82f6;
+            font-size: 1.5rem;
+            margin: 12px 0;
+        }
+        .property-detail {
+            display: flex;
+            gap: 20px;
+            font-size: 0.9rem;
+            color: #94a3b8;
+            margin-bottom: 20px;
+        }
+        .inquiry-btn {
+            background: none;
+            border: 1.5px solid #3b82f6;
+            border-radius: 60px;
+            padding: 12px 0;
+            width: 100%;
+            font-weight: 700;
+            color: #e0e7ff;
+            transition: 0.25s;
+            cursor: pointer;
+            margin-top: auto;
+        }
+        .inquiry-btn:hover {
+            background: #3b82f6;
+            color: white;
+            box-shadow: 0 0 12px #3b82f6;
+        }
+
+        /* consultants */
+        .consultants-section {
+            padding: 80px 0;
+        }
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+        .team-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border-radius: 40px;
+            padding: 40px 24px;
+            text-align: center;
+            transition: 0.3s;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+        .team-card:hover {
+            transform: translateY(-8px);
+            border-color: #3b82f6;
+        }
+        .team-icon {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            width: 100px;
+            height: 100px;
+            line-height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 24px;
+            font-size: 3rem;
+            color: #3b82f6;
+            border: 1px solid #3b82f6;
+        }
+        .team-card h3 {
+            font-size: 1.8rem;
+        }
+        .team-title {
+            color: #facc15;
+            font-weight: 600;
+            margin: 8px 0 12px;
+        }
+        .phone-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0,0,0,0.4);
+            padding: 12px 24px;
+            border-radius: 60px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            margin-top: 20px;
+            border: 1px solid #3b82f6;
+            transition: 0.2s;
+        }
+        .phone-link:hover {
+            background: #3b82f6;
+        }
+
+        /* contact & office */
+        .contact-section {
+            background: radial-gradient(circle at 20% 30%, rgba(59,130,246,0.1), transparent);
+            padding: 80px 0;
+        }
+        .contact-cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin: 40px 0;
+        }
+        .contact-card {
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(12px);
+            border-radius: 36px;
+            padding: 32px 28px;
+            text-align: center;
+            min-width: 240px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: 0.3s;
+        }
+        .contact-card:hover {
+            transform: translateY(-6px);
+            border-color: #3b82f6;
+        }
+        .contact-card i {
+            font-size: 48px;
+            margin-bottom: 16px;
+            color: #3b82f6;
+        }
+        .contact-card h3 {
+            font-size: 1.6rem;
+        }
+        .contact-card a {
+            text-decoration: none;
+            font-weight: 700;
+            color: #cbd5e1;
+        }
+        .office-box {
+            text-align: center;
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(16px);
+            border-radius: 48px;
+            padding: 40px 32px;
+            max-width: 800px;
+            margin: 40px auto 0;
+            border: 1px solid rgba(59,130,246,0.5);
+        }
+        .office-box i {
+            font-size: 48px;
+            color: #facc15;
+            margin-bottom: 20px;
+        }
+
+        footer {
+            background: #020617;
+            padding: 50px 0 30px;
+            border-top: 1px solid #3b82f6;
+        }
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+        }
+        .footer-logo h2 {
+            background: linear-gradient(135deg, #f1f5f9, #94a3b8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .footer-links h4, .footer-contact h4 {
+            margin-bottom: 20px;
+            color: #60a5fa;
+        }
+        .footer-links ul {
+            list-style: none;
+        }
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+        }
+        .footer-links a:hover {
+            color: #facc15;
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 35px;
+            border-top: 1px solid #1e293b;
+            margin-top: 30px;
+            color: #5b6e8c;
+        }
+
+        .floating-buttons {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            z-index: 99;
+        }
+        .float-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: white;
+            box-shadow: 0 8px 20px black;
+            transition: 0.2s;
+            text-decoration: none;
+        }
+        .float-btn:hover {
+            transform: scale(1.1);
+        }
+        .whatsapp-btn {
+            background: #25D366;
+            box-shadow: 0 0 15px #25D366;
+        }
+        .facebook-btn {
+            background: #1877F2;
+            box-shadow: 0 0 15px #1877F2;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 20px; }
+            .hero-content h1 { font-size: 2.4rem; }
+            .section-title { font-size: 2rem; }
+            .property-grid { gap: 30px; }
+            .float-btn { width: 50px; height: 50px; font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<div class="navbar">
+    <div class="container nav-container">
+        <div class="logo-area">
+            <img src="WhatsApp Image 2026-05-08 at 5.47.34 PM.jpeg" alt="Logo" class="logo-img" onerror="this.onerror=null; this.style.display='none'; this.nextSibling.style.display='flex';">
+            <div style="display:none; align-items:center; gap:8px;"><i class="fas fa-building" style="font-size:36px; color:#3b82f6;"></i><span class="logo-text">A&A PROPERTY</span></div>
+            <span class="logo-text">A&A Properties</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#listings">Listings</a></li>
+            <li><a href="#consultants">Consultants</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+</div>
+
+<section id="home" class="hero">
+    <div class="container hero-grid">
+        <div class="hero-content">
+            <div class="hero-badge"><i class="fas fa-gem"></i> DHA LAHORE · PREMIUM DESTINATION</div>
+            <h1>Your Gateway to <span style="color:#facc15;">Premium Real Estate</span></h1>
+            <div class="deal-text">
+                <i class="fas fa-map-marker-alt" style="color:#facc15;"></i> We deal especially in <strong>DHA Lahore</strong>. Our services: <strong>Sale | Purchase | Rent</strong> and Construction.
+            </div>
+            <div class="registered-badge">
+                <i class="fas fa-certificate"></i> Registered from DHA
+            </div>
+            <p class="hero-desc" style="margin-top: 20px;">Trusted by investors & families. Find your dream house, commercial plaza, or investment plot with A&A Properties.</p>
+            <div class="btn-group">
+                <a href="#listings" class="btn-primary"><i class="fas fa-building"></i> Explore Listings</a>
+                <a href="#contact" class="btn-outline"><i class="fas fa-headset"></i> Talk to Advisor</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Luxury DHA House">
+        </div>
+    </div>
+</section>
+
+<!-- EDITABLE PROPERTY LISTINGS SECTION -->
+<section id="listings" class="properties-section">
+    <div class="container">
+        <h2 class="section-title">Featured <span style="color:#a855f7;">Properties</span></h2>
+        <div class="title-divider"></div>
+        <div id="propertyGrid" class="property-grid">
+            <!-- listings will be injected via JavaScript from an easy-to-edit array -->
+        </div>
+    </div>
+</section>
+
+<section id="consultants" class="consultants-section">
+    <div class="container">
+        <h2 class="section-title">Elite <span style="color:#a855f7;">Advisors</span></h2>
+        <div class="title-divider"></div>
+        <div class="team-grid">
+            <div class="team-card"><div class="team-icon"><i class="fas fa-crown"></i></div><h3>Awais Iftikhar</h3><div class="team-title">C.E.O & Founder</div><a href="tel:+923006814277" class="phone-link"><i class="fas fa-mobile-alt"></i> +92 300 6814 277</a></div>
+            <div class="team-card"><div class="team-icon"><i class="fas fa-chart-line"></i></div><h3>Abdur-Rehman</h3><div class="team-title">Senior Investment Advisor</div><a href="tel:+923228266333" class="phone-link"><i class="fas fa-mobile-alt"></i> +92 322 8266 333</a></div>
+            <div class="team-card"><div class="team-icon"><i class="fas fa-handshake"></i></div><h3>Muhammad</h3><div class="team-title">Property Specialist</div><a href="tel:+923238883327" class="phone-link"><i class="fas fa-mobile-alt"></i> +92 323 8883 327</a></div>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="contact-section">
+    <div class="container">
+        <div style="text-align: center;">
+            <h2 class="section-title">Let's <span style="color:#facc15;">Connect</span></h2>
+            <div class="title-divider" style="margin: 16px auto 48px auto;"></div>
+        </div>
+        <div class="contact-cards">
+            <div class="contact-card"><i class="fas fa-user-tie"></i><h3>Awais Iftikhar</h3><p>CEO</p><a href="tel:+923006814277">+92 300 6814 277</a></div>
+            <div class="contact-card"><i class="fas fa-chart-simple"></i><h3>Abdur-Rehman</h3><p>Senior Advisor</p><a href="tel:+923228266333">+92 322 8266 333</a></div>
+            <div class="contact-card"><i class="fas fa-key"></i><h3>Muhammad</h3><p>Property Expert</p><a href="tel:+923238883327">+92 323 8883 327</a></div>
+        </div>
+        <div class="office-box">
+            <i class="fas fa-location-dot"></i>
+            <h3 style="margin-bottom: 12px;">Head Office</h3>
+            <p><strong>3rd Floor, P-16 Commercial, Ex Air Avenue, Phase 8 DHA Lahore, Pakistan</strong></p>
+            <p style="margin-top: 16px;"><i class="far fa-clock"></i> Mon–Sat: 10am – 7pm</p>
+            <p style="margin-top: 12px;"><i class="fas fa-certificate"></i> Registered from DHA</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-logo"><h2>A&A Properties</h2><p>Specializing in DHA Lahore since 2010.<br>Registered from DHA<br>3rd Floor P-16 Commercial Ex Air Avenue Phase 8 DHA Lahore</p></div>
+            <div class="footer-links"><h4>Quick Links</h4><ul><li><a href="#home">Home</a></li><li><a href="#listings">Listings</a></li><li><a href="#consultants">Advisors</a></li><li><a href="#contact">Contact</a></li></ul></div>
+            <div class="footer-contact"><h4>Direct Reach</h4><p><i class="fas fa-phone"></i> CEO: +92 300 6814 277</p><p><i class="fab fa-whatsapp"></i> +92 300 6814277</p></div>
+        </div>
+        <div class="footer-bottom"><p>© 2026 A&A Properties — Trusted DHA Lahore Partners | Registered from DHA</p></div>
+    </div>
+</footer>
+
+<div class="floating-buttons">
+    <a href="https://wa.me/923006814277" class="float-btn whatsapp-btn" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://www.facebook.com/share/1HZ8Rkhxx4/" class="float-btn facebook-btn" target="_blank"><i class="fab fa-facebook-f"></i></a>
+</div>
+
+<script>
+    // ============================================================
+    // ✏️ EDIT YOUR LISTINGS HERE – CHANGE TITLE, CITY, LOCATION, PRICE, BEDS, BATHS
+    // ============================================================
+    const listings = [
+        {
+            type: "House",
+            title: "10 Marla Modern House",
+            city: "Lahore",
+            location: "DHA Phase 6, Block A",
+            price: 49500000,   // PKR
+            beds: 5,
+            baths: 6,
+            area: 500,
+            image: "https://images.pexels.com/photos/2587054/pexels-photo-2587054.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+            type: "Plot",
+            title: "Premium Residential Plot",
+            city: "Lahore",
+            location: "DHA Phase 8, Y Block",
+            price: 22000000,
+            beds: 0,
+            baths: 0,
+            area: 1000,
+            image: "https://images.pexels.com/photos/2246476/pexels-photo-2246476.jpeg?auto=compress&cs=tinysrgb&w=800"
+        },
+        {
+            type: "Plaza",
+            title: "Commercial Corner Plaza",
+            city: "Lahore",
+            location: "DHA Phase 8, Main Boulevard",
+            price: 508000000,
+            beds: 0,
+            baths: 4,
+            area: 1000,
+            image: "https://images.pexels.com/photos/1416532/pexels-photo-1416532.jpeg?auto=compress&cs=tinysrgb&w=800"
+        }
+    ];
+
+    // Function to render listings (no need to edit this part)
+    function renderListings() {
+        const container = document.getElementById('propertyGrid');
+        if (!container) return;
+        
+        let html = '';
+        listings.forEach(prop => {
+            const priceFormatted = prop.price.toLocaleString('en-PK');
+            html += `
+                <div class="property-card">
+                    <div class="property-img">
+                        <img src="${prop.image}" alt="${prop.title}" loading="lazy" onerror="this.src='https://placehold.co/800x500?text=${prop.type}+Image'">
+                    </div>
+                    <div class="property-info">
+                        <div class="property-city"><i class="fas fa-city"></i> ${prop.city}</div>
+                        <div class="property-location"><i class="fas fa-map-pin"></i> ${prop.location}</div>
+                        <h3>${prop.title}</h3>
+                        <div class="property-price">PKR ${priceFormatted}</div>
+                        <div class="property-detail">
+                            ${prop.beds > 0 ? `<span><i class="fas fa-bed"></i> ${prop.beds} Beds</span>` : '<span><i class="fas fa-bed"></i> N/A</span>'}
+                            ${prop.baths > 0 ? `<span><i class="fas fa-bath"></i> ${prop.baths} Baths</span>` : '<span><i class="fas fa-bath"></i> N/A</span>'}
+                            <span><i class="fas fa-vector-square"></i> ${prop.area} sq. yd</span>
+                        </div>
+                        <button class="inquiry-btn" onclick="window.location.href='tel:+923006814277'"><i class="fas fa-phone-alt"></i> Inquire Now</button>
+                    </div>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+    }
+    
+    renderListings();
+
+    // Smooth scroll for navigation links
+    document.querySelectorAll('.nav-links a, .btn-primary, .btn-outline').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const hash = this.getAttribute('href');
+            if(hash && hash.startsWith('#')) {
+                e.preventDefault();
+                const targetId = hash.substring(1);
+                const targetElement = document.getElementById(targetId);
+                if(targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        });
+    });
+</script>
+</body>
+</html>
